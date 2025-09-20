@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EditorConfigFiles Remove="D:\Programming\Dot Net\Technology Keeda\ConcertBooking\ConcertBooking.Entities\.editorconfig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="D:\Programming\Dot Net\Technology Keeda\ConcertBooking\ConcertBooking.Entities\.editorconfig" />
+  </ItemGroup>
+
+</Project>
