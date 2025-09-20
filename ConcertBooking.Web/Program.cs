@@ -30,6 +30,9 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+
+
+  //rtrtrtr
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
