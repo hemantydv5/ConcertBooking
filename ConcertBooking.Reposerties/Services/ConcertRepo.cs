@@ -30,16 +30,16 @@ namespace ConcertBooking.Reposerties.Services
             return await _context.Concerts.FirstOrDefaultAsync(f => f.Id == id);
         }
 
-        public async Task RemoveData(Concert concert)
+        public async Task Delete(Concert concert)
         {
             _context.Concerts.Remove(concert);
             await _context.SaveChangesAsync();
         }
 
-        public  async Task Save(Concert concert)
+        public async Task Save(Concert concert)
         {
             await _context.Concerts.AddAsync(concert);
-            _context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
         }
     }
 }

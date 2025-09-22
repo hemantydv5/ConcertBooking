@@ -21,7 +21,7 @@ namespace ConcertBooking.Reposerties.Services
         public async Task Edit(Venue venue)
         {
             _context.Venues.Update(venue);
-            await _context.SaveChangesAsync();  
+            await _context.SaveChangesAsync();
         }
 
         public async Task<IEnumerable<Venue>> GetAll()
@@ -37,13 +37,13 @@ namespace ConcertBooking.Reposerties.Services
         public async Task Delete(Venue venue)
         {
             _context.Venues.Remove(venue);
-           await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
         }
 
         public async Task Save(Venue venue)
         {
-           await _context.Venues.AddAsync(venue);
-            _context.SaveChangesAsync();
+            await _context.Venues.AddAsync(venue);
+            await _context.SaveChangesAsync();
         }
     }
 }

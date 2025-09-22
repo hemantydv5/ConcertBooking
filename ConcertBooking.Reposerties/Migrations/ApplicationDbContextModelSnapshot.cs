@@ -41,7 +41,7 @@ namespace ConcertBooking.Reposerties.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Artist");
+                    b.ToTable("Artists");
                 });
 
             modelBuilder.Entity("ConcertBooking.Entities.Concert", b =>
@@ -59,6 +59,9 @@ namespace ConcertBooking.Reposerties.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ImageUrl")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")

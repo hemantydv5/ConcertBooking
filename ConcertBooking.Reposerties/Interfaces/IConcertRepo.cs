@@ -8,6 +8,6 @@ namespace ConcertBooking.Reposerties.Interfaces
         Task<Concert> GetById(int id);
         Task Save(Concert concert);
         Task Edit(Concert concert);
-        Task RemoveData(Concert concert);
+        Task Delete(Concert concert);
     }
 }

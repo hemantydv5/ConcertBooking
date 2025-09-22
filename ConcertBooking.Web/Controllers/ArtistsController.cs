@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ConcertBooking.Web.Controllers
 {
-    [Area("ArtistArea")]
+
     public class ArtistsController : Controller
     {
         private readonly IArtistRepo? _artistRepo;
@@ -49,9 +49,10 @@ namespace ConcertBooking.Web.Controllers
             var artist = new Artist
             {
                 Name = vm.Name,
-                Bio = vm.Bio,              
+                Bio = vm.Bio,
             };
-            if (vm.ImageUrl != null) {
+            if (vm.ImageUrl != null)
+            {
                 artist.ImageUrl = await _utilityRepo.SaveImage(containerName, vm.ImageUrl);
             }
             await _artistRepo.Save(artist);
@@ -85,8 +86,9 @@ namespace ConcertBooking.Web.Controllers
             {
                 artist.ImageUrl = await _utilityRepo.EditImage(containerName, vm.ChoseImage, artist.ImageUrl);
             }
-            else { 
-                artist.ImageUrl= vm.ImageUrl;
+            else
+            {
+                artist.ImageUrl = vm.ImageUrl;
             }
 
 

@@ -1,4 +1,5 @@
 using ConcertBooking.Reposerties;
+using ConcertBooking.Reposerties.Implements;
 using ConcertBooking.Reposerties.Interfaces;
 using ConcertBooking.Reposerties.Services;
 using ConcertBooking.Web;
@@ -13,12 +14,14 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
                                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 
+
+
 builder.Services.AddScoped<IVenueRepo, VenueRepo>();
 builder.Services.AddScoped<IArtistRepo, ArtistRepo>();
 builder.Services.AddScoped<IConcertRepo, ConcertRepo>();
-builder.Services.AddScoped<IUtilityRepo, IUtilityRepo>();
+builder.Services.AddScoped<IUtilityRepo, UtilityRepo>();
 
-
+builder.Services.AddHttpContextAccessor();
 
 
 
@@ -32,7 +35,7 @@ if (!app.Environment.IsDevelopment())
 
 
 
-  //rtrtrtr
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 

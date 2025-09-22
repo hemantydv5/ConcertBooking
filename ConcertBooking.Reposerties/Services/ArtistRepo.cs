@@ -1,11 +1,6 @@
 ﻿using ConcertBooking.Entities;
 using ConcertBooking.Reposerties.Interfaces;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ConcertBooking.Reposerties.Services
 {
@@ -21,7 +16,7 @@ namespace ConcertBooking.Reposerties.Services
         public async Task Edit(Artist artist)
         {
             _context.Artists.Update(artist);
-            await _context.SaveChangesAsync();  
+            await _context.SaveChangesAsync();
         }
 
         public async Task<IEnumerable<Artist>> GetAll()
@@ -37,13 +32,13 @@ namespace ConcertBooking.Reposerties.Services
         public async Task Delete(Artist artist)
         {
             _context.Artists.Remove(artist);
-           await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
         }
 
         public async Task Save(Artist artist)
         {
             await _context.Artists.AddAsync(artist);
-            _context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
         }
     }
 }
