@@ -37,12 +37,11 @@
             <td>
                 @Html.DisplayFor(modelItem => item.Bio)
             </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ImageUrl)
-            </td>
-            <td>
-                <img src="@item.ImageUrl" width="64" height="64" />
-            </td>
+
+                <td>
+                    <img src="@item.ImageUrl" width="80" height="80" />
+                </td>
+
             <td>
                 @Html.ActionLink("Edit", "Edit", new {  id=item.Id}) |
                     @Html.ActionLink("Details", "Details", new { id = item.Id }) |

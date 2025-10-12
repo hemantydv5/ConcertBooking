@@ -52,9 +52,10 @@ namespace ConcertBooking.Reposerties.Implements
                     await file.CopyToAsync(memoryStream);
                     var content = memoryStream.ToArray();
                     await File.WriteAllBytesAsync(containerName, content);
+                    await File.WriteAllBytesAsync(filePath, content);
                 }
 
-                var basePath = $"{_contextAccessor.HttpContext.Request.Scheme}//:{_contextAccessor.HttpContext.Request.Host}";
+                var basePath = $"{_contextAccessor.HttpContext?.Request.Scheme}://{_contextAccessor.HttpContext?.Request.Host}";
                 var completePath = Path.Combine(basePath, containerName, fileName).Replace("\\", "/");
 
                 return completePath;

@@ -3,12 +3,10 @@ using ConcertBooking.Reposerties.Interfaces;
 using ConcertBooking.Web.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.Extensions.Options;
-using System.Threading.Tasks;
 
 namespace ConcertBooking.Web.Controllers
 {
-    
+
     public class ConcertsController : Controller
     {
         private readonly IConcertRepo? _concertRepo;
@@ -19,11 +17,11 @@ namespace ConcertBooking.Web.Controllers
         private string containerName = "ConcertImage";
 
         public ConcertsController(IArtistRepo artistRepo, IUtilityRepo? utilityRepo, IConcertRepo? concertRepo, IVenueRepo? venueRepo)
-        {
-            _concertRepo = concertRepo;
+        {            
             _utilityRepo = utilityRepo;
             _concertRepo = concertRepo;
             _venueRepo = venueRepo;
+           _artistRepo= artistRepo;
         }
 
 
@@ -68,6 +66,8 @@ namespace ConcertBooking.Web.Controllers
                 Name = vm.Name,
                 Description = vm.Description,
                 DateTime = vm.DateTime,
+                VenueId = vm.VenueId,
+                ArtistId = vm.ArtistId
             };
 
             if (vm.ImageUrl != null)

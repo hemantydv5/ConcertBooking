@@ -63,15 +63,13 @@ namespace ConcertBooking.Web.Controllers
         public async Task<IActionResult> Edit(int id)
         {
             var artist = await _artistRepo.GetById(id);
-
-            ArtistViewModel vm = new ArtistViewModel
+            EditArtistViewModel vm = new EditArtistViewModel
             {
                 Id = artist.Id,
                 Bio = artist.Bio,
                 ImageUrl = artist.ImageUrl,
             };
             return View(vm);
-
         }
 
 
