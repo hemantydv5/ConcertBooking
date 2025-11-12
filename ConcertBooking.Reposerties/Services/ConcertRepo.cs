@@ -27,7 +27,7 @@ namespace ConcertBooking.Reposerties.Services
 
         public async Task<Concert> GetById(int id)
         {
-            return await _context.Concerts.FirstOrDefaultAsync(f => f.Id == id);
+            return await _context.Concerts.Include(artist => artist.Artist).Include(venue => venue.Venue).FirstOrDefaultAsync(f => f.Id == id);
         }
 
         public async Task Delete(Concert concert)

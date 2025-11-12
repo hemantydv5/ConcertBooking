@@ -18,11 +18,15 @@ namespace ConcertBooking.Reposerties.Implements
 
         public Task DeleteFile(string containerName, string dbPath)
         {
-            string fileName = Path.GetFileName(dbPath);
-            string completePath = Path.Combine(_env.WebRootPath, containerName, fileName);
-            if (Directory.Exists(completePath))
+            if (dbPath is not null)
             {
-                Directory.Delete(completePath);
+
+                string fileName = Path.GetFileName(dbPath);
+                string completePath = Path.Combine(_env.WebRootPath, containerName, fileName);
+                if (Directory.Exists(completePath))
+                {
+                    Directory.Delete(completePath);
+                }
             }
             return Task.CompletedTask;
         }
