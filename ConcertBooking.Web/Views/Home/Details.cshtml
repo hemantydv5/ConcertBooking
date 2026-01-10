@@ -5,42 +5,39 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Details</h1>
+<h3 class="text-center">Concert details</h3>
 
 <div>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ConcertId)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ConcertId)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ConcertName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ConcertName)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ArtistName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ArtistName)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ConcertImage)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ConcertImage)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Description)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Description)
-        </dd>
-    </dl>
+
+    <div class="row">
+        <div class="col-md-6">
+            <img style="border-radius: 5px" src="@Model.ConcertImage" alt="concert" height="400" width="600" />
+        </div>
+        <div class="col-md-6">
+            <div class="col-sm-12 m-2">
+                @Html.DisplayNameFor(model => model.ConcertId) : <span>@Html.DisplayFor(model => model.ConcertId)</span>
+            </div>
+            <div class="col-sm-12 m-2">
+                @Html.DisplayNameFor(model => model.ConcertName) : <span>   @Html.DisplayFor(model => model.ConcertName)</span>
+            </div>
+            <div class="col-sm-12 m-2">
+                @Html.DisplayNameFor(model => model.Description) : <span> @Html.DisplayFor(model => model.Description)</span>
+            </div>
+            <div class="col-sm-12 m-2">
+                @Html.DisplayNameFor(model => model.VenueAddress) : <span> @Html.DisplayFor(model => model.VenueAddress)</span>
+            </div>
+            <div class="col-sm-12 m-2">
+                @Html.DisplayNameFor(model => model.ConcertDateTime) : <span> @Html.DisplayFor(model => model.ConcertDateTime)</span>
+            </div>
+            <div class="col-sm-12 m-2">
+                <img style="border-radius: 100%" src="@Model.ArtistImage" alt="concert" height="150" width="150" />
+            </div>
+            <div class="col-sm-12 m-2">
+                @Html.DisplayNameFor(model => model.ArtistName) : <span>@Html.DisplayFor(model => model.ArtistName)</span>
+            </div>
+            <div class="mt-3"><a class="btn btn-success" asp-action="AvailableTicket@Model.ConcertId">See Avilable Ticket</a></div>
+        </div>
+    </div>
 </div>
 <div>
     @Html.ActionLink("Edit", "Edit", new { /* id = Model.PrimaryKey */ }) |

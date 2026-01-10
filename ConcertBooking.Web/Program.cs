@@ -20,6 +20,7 @@ builder.Services.AddScoped<IVenueRepo, VenueRepo>();
 builder.Services.AddScoped<IArtistRepo, ArtistRepo>();
 builder.Services.AddScoped<IConcertRepo, ConcertRepo>();
 builder.Services.AddScoped<IUtilityRepo, UtilityRepo>();
+builder.Services.AddScoped<ITickets, TicketRepo>();
 
 builder.Services.AddHttpContextAccessor();
 

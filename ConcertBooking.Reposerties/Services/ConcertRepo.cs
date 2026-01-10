@@ -22,7 +22,6 @@ namespace ConcertBooking.Reposerties.Services
         public async Task<IEnumerable<Concert>> GetAll()
         {
             return await _context.Concerts.Include(artist => artist.Artist).Include(Venue => Venue.Venue).ToListAsync();
-
         }
 
         public async Task<Concert> GetById(int id)

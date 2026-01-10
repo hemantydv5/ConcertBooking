@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace ConcertBooking.Reposerties.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250921120648_Initial-Migration")]
-    partial class InitialMigration
+    [Migration("20251227135102_added fields in ticket table")]
+    partial class addedfieldsintickettable
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -45,6 +45,30 @@ namespace ConcertBooking.Reposerties.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Artists");
+                });
+
+            modelBuilder.Entity("ConcertBooking.Entities.Booking", b =>
+                {
+                    b.Property<int>("BookingId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BookingId"));
+
+                    b.Property<DateTime>("BookingDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ConcertId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("BookingId");
+
+                    b.HasIndex("ConcertId");
+
+                    b.ToTable("Bookings");
                 });
 
             modelBuilder.Entity("ConcertBooking.Entities.Concert", b =>
@@ -82,6 +106,35 @@ namespace ConcertBooking.Reposerties.Migrations
                     b.ToTable("Concerts");
                 });
 
+            modelBuilder.Entity("ConcertBooking.Entities.Ticket", b =>
+                {
+                    b.Property<int>("TicketId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TicketId"));
+
+                    b.Property<int?>("BookingId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ConcertId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsBooked")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("SeatNumber")
+                        .HasColumnType("int");
+
+                    b.HasKey("TicketId");
+
+                    b.HasIndex("BookingId");
+
+                    b.HasIndex("ConcertId");
+
+                    b.ToTable("Tickets");
+                });
+
             modelBuilder.Entity("ConcertBooking.Entities.Venue", b =>
                 {
                     b.Property<int>("Id")
@@ -104,6 +157,17 @@ namespace ConcertBooking.Reposerties.Migrations
                     b.ToTable("Venues");
                 });
 
+            modelBuilder.Entity("ConcertBooking.Entities.Booking", b =>
+                {
+                    b.HasOne("ConcertBooking.Entities.Concert", "Concert")
+                        .WithMany()
+                        .HasForeignKey("ConcertId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Concert");
+                });
+
             modelBuilder.Entity("ConcertBooking.Entities.Concert", b =>
                 {
                     b.HasOne("ConcertBooking.Entities.Artist", "Artist")
@@ -123,9 +187,31 @@ namespace ConcertBooking.Reposerties.Migrations
                     b.Navigation("Venue");
                 });
 
+            modelBuilder.Entity("ConcertBooking.Entities.Ticket", b =>
+                {
+                    b.HasOne("ConcertBooking.Entities.Booking", "Booking")
+                        .WithMany("Tickets")
+                        .HasForeignKey("BookingId");
+
+                    b.HasOne("ConcertBooking.Entities.Concert", "Concert")
+                        .WithMany()
+                        .HasForeignKey("ConcertId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Booking");
+
+                    b.Navigation("Concert");
+                });
+
             modelBuilder.Entity("ConcertBooking.Entities.Artist", b =>
                 {
                     b.Navigation("Concerts");
+                });
+
+            modelBuilder.Entity("ConcertBooking.Entities.Booking", b =>
+                {
+                    b.Navigation("Tickets");
                 });
 #pragma warning restore 612, 618
         }

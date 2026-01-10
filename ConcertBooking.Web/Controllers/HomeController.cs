@@ -1,8 +1,7 @@
+
 using System.Diagnostics;
-using System.Threading.Tasks;
 using ConcertBooking.Reposerties.Interfaces;
 using ConcertBooking.Web.Models;
-using ConcertBooking.Web.ViewModels;
 using ConcertBooking.Web.ViewModels.HomePage;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,6 +10,7 @@ namespace ConcertBooking.Web.Controllers
     public class HomeController : Controller
     {
         private readonly IConcertRepo _concertRepo;
+        private readonly ITickets _ticketRepo;
         public HomeController(IConcertRepo concertRepo)
         {
             _concertRepo = concertRepo;
@@ -28,6 +28,8 @@ namespace ConcertBooking.Web.Controllers
                 ConcertImage = o.ImageUrl,
                 Description = o.Description!.Length >= 100 ? o.Description.Substring(0, 100) : o.Description,
             }).ToList();
+
+
             return View(vm);
         }
 
@@ -47,20 +49,36 @@ namespace ConcertBooking.Web.Controllers
                     Description = getData.Description,
                     ConcertDateTime = getData.DateTime,
                     ArtistName = getData.Artist!.Name,
-                    ArtistImage = getData.ImageUrl,
+                    ArtistImage = getData.Artist.ImageUrl,
                     VenueName = getData.Venue.Name,
                     VenueAddress = getData.Venue.Address,
                     ConcertImage = getData.ImageUrl,
                 };
-
-
                 return View(concertDetails);
             }
             catch (Exception ex)
             {
                 throw new Exception($"Error: {ex.Message}");
             }
+        }
 
+        public async Task<IActionResult> AvailableTicket(int id)
+        {
+            var concert = await _concertRepo.GetById(id);
+            if (concert == null)
+            {
+                return NotFound();
+            }
+            var allSeats = Enumerable.Range(1, concert.Venue.SeatCapacity).ToList();
+            var bookedTickets = await _ticketRepo.GetBookTicket(id);
+            var availableSeats = allSeats.Except(bookedTickets).ToList();
+            var viewModel = new AvailableTicketViewModels
+            {
+                ConcertId = concert.Id,
+                ConcertName = concert.Name,
+                AvailabeSeats = availableSeats
+            };
+            return View(viewModel);
         }
 
         public IActionResult Privacy()
