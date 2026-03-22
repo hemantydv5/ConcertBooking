@@ -14,4 +14,8 @@
     <None Include="D:\Programming\Dot Net\Technology Keeda\ConcertBooking\ConcertBooking.Entities\.editorconfig" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.15" />
+  </ItemGroup>
+
 </Project>

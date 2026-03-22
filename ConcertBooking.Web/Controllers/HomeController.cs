@@ -11,9 +11,10 @@ namespace ConcertBooking.Web.Controllers
     {
         private readonly IConcertRepo _concertRepo;
         private readonly ITickets _ticketRepo;
-        public HomeController(IConcertRepo concertRepo)
+        public HomeController(IConcertRepo concertRepo, ITickets ticketRepo)
         {
             _concertRepo = concertRepo;
+            _ticketRepo = ticketRepo;
         }
 
         public async Task<IActionResult> Index()

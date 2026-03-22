@@ -66,6 +66,7 @@ namespace ConcertBooking.Web.Controllers
             EditArtistViewModel vm = new EditArtistViewModel
             {
                 Id = artist.Id,
+                Name=artist.Name,
                 Bio = artist.Bio,
                 ImageUrl = artist.ImageUrl,
             };
@@ -88,8 +89,6 @@ namespace ConcertBooking.Web.Controllers
             {
                 artist.ImageUrl = vm.ImageUrl;
             }
-
-
             await _artistRepo.Edit(artist);
             return RedirectToAction("Index");
         }
